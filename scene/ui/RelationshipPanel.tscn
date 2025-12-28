@@ -1,0 +1,170 @@
+[gd_scene load_steps=3 format=3 uid="uid://relationship_panel_ui"]
+
+[ext_resource type="Script" path="res://script/ui/RelationshipPanelUI.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://b7ok05bir02oj" path="res://asset/ui/singles32x32/GUI/003.png" id="2_bg"]
+
+[node name="RelationshipPanelLayer" type="CanvasLayer"]
+layer = 90
+script = ExtResource("1_script")
+
+[node name="PanelContainer" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="PanelContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="MainContainer" type="NinePatchRect" parent="PanelContainer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -280.0
+offset_right = 400.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+region_rect = Rect2(0, 0, 48, 48)
+patch_margin_left = 7
+patch_margin_top = 8
+patch_margin_right = 8
+patch_margin_bottom = 7
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="TitleBar" type="HBoxContainer" parent="PanelContainer/MainContainer"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = -16.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/MainContainer/TitleBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "人际关系网络"
+
+[node name="CloseButton" type="Button" parent="PanelContainer/MainContainer/TitleBar"]
+layout_mode = 2
+text = "✕"
+
+[node name="ContentContainer" type="HSplitContainer" parent="PanelContainer/MainContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 48.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+split_offset = 180
+
+[node name="LeftPanel" type="VBoxContainer" parent="PanelContainer/MainContainer/ContentContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+
+[node name="ListLabel" type="Label" parent="PanelContainer/MainContainer/ContentContainer/LeftPanel"]
+layout_mode = 2
+text = "角色列表"
+horizontal_alignment = 1
+
+[node name="CharacterList" type="ItemList" parent="PanelContainer/MainContainer/ContentContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+allow_reselect = true
+auto_height = false
+
+[node name="RightPanel" type="VBoxContainer" parent="PanelContainer/MainContainer/ContentContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CharacterInfo" type="VBoxContainer" parent="PanelContainer/MainContainer/ContentContainer/RightPanel"]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/CharacterInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "选择一个角色"
+
+[node name="SocialScoreLabel" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/CharacterInfo"]
+layout_mode = 2
+text = "社交评分: --"
+
+[node name="StatsLabel" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/CharacterInfo"]
+layout_mode = 2
+text = ""
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MainContainer/ContentContainer/RightPanel"]
+layout_mode = 2
+
+[node name="RelationshipHeader" type="HBoxContainer" parent="PanelContainer/MainContainer/ContentContainer/RightPanel"]
+layout_mode = 2
+
+[node name="IconHeader" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/RelationshipHeader"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = ""
+
+[node name="NameHeader" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/RelationshipHeader"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "角色"
+
+[node name="TypeHeader" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/RelationshipHeader"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "关系"
+
+[node name="AffectionHeader" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/RelationshipHeader"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "好感度"
+
+[node name="TrustHeader" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/RelationshipHeader"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "信任度"
+
+[node name="CompatHeader" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/RelationshipHeader"]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+horizontal_alignment = 2
+text = "兼容"
+
+[node name="StatusHeader" type="Label" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/RelationshipHeader"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = ""
+
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MainContainer/ContentContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RelationshipList" type="VBoxContainer" parent="PanelContainer/MainContainer/ContentContainer/RightPanel/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
